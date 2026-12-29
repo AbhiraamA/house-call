@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="title">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>House Call</title>
+<meta name="claude:search" content="House Call, a 2D pixel-art football game. Pick one of 32 city teams, catch the kickoff and take one endless return as far as you can using juke, spin, hurdle and stiff arm moves. A short lesson teaches the moves, and the weather and look change every 200 yards. A retro arcade kick return or endless runner game for keyboard or touch.">
+<meta name="description" content="Return the kick. Every yard counts.">
+<meta name="theme-color" content="#0d0f18">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="screen" role="img" aria-label="Football field seen from above"></canvas>
+<div id="touch"></div>
+
+<div id="hud" hidden>
+  <p class="count"><strong id="yards">0</strong><span>yards</span></p>
+  <p class="moves">Moves <span id="pips" aria-hidden="true"><i></i><i></i><i></i></span></p>
+  <button id="pause" aria-label="Pause"><i></i><i></i></button>
+  <p id="skip"><span class="keys">Space to skip</span><span class="taps">Tap to skip</span></p>
+  <p class="help" id="help"><span class="keys">Arrows to run</span><span class="taps">Drag to run</span></p>
+  <div class="pads" id="pads">
+    <button id="hurdle"><kbd>W</kbd>Hurdle</button>
+    <button id="juke"><kbd>A</kbd>Juke</button>
+    <button id="spin"><kbd>S</kbd>Spin</button>
+    <button id="stiff"><kbd>D</kbd>Stiff Arm</button>
+  </div>
+  <div id="ask" hidden role="status">
+    <p id="ask-why"></p>
+    <p class="keys">Press <kbd id="ask-key"></kbd></p>
+    <p class="taps">Tap <b id="ask-name"></b></p>
+  </div>
+  <p id="tip" hidden role="status"></p>
+  <button id="drop" class="plain" hidden>Skip practice</button>
+</div>
+<div id="stick" hidden><i id="knob"></i></div>
+
+<section id="title" class="panel">
+  <h1>House <br>Call</h1>
+  <p id="best"></p>
+  <div class="team">
+    <button id="prev" aria-label="Previous team"></button>
+    <button id="all" aria-label="Choose a team"><canvas id="shirt"></canvas><span id="place"></span></button>
+    <button id="next" aria-label="Next team"></button>
+  </div>
+  <div class="row"><button id="play" class="go">Play</button><button id="learn" class="plain">Practice moves</button></div>
+  <ul class="cards">
+    <li><canvas data-demo="hurdle"></canvas><div><b>Hurdle</b><kbd class="keys">W</kbd><span>Only way past a diver</span></div></li>
+    <li><canvas data-demo="juke"></canvas><div><b>Juke</b><kbd class="keys">A</kbd><span>Close tacklers miss</span></div></li>
+    <li><canvas data-demo="spin"></canvas><div><b>Spin</b><kbd class="keys">S</kbd><span>Breaks a tackle, not big guys</span></div></li>
+    <li><canvas data-demo="stiff"></canvas><div><b>Stiff Arm</b><kbd class="keys">D</kbd><span>Sheds anyone beside you</span></div></li>
+  </ul>
+  <button class="sound plain">Sound on</button>
+</section>
+
+<dialog id="teams" aria-label="Choose a team"><div id="grid"></div></dialog>
+
+<section id="paused" class="panel box" hidden>
+  <h2>Paused</h2>
+  <button id="resume" class="go">Resume</button>
+  <button class="sound plain">Sound on</button>
+  <button class="home plain">Quit</button>
+</section>
+
+<section id="over" class="panel box" hidden>
+  <h2 id="o-yards"></h2>
+  <p id="o-best"></p>
+  <dl>
+    <div><dt>Touchdowns</dt><dd id="o-td"></dd></div>
+    <div><dt>Tackles beaten</dt><dd id="o-broken"></dd></div>
+  </dl>
+  <button id="again" class="go">Play Again</button>
+  <button class="home plain">Change team</button>
+</section>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

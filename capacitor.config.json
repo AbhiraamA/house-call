@@ -1,0 +1,7 @@
+{
+  "appId": "com.abhiraam.housecall",
+  "appName": "House Call",
+  "webDir": "docs",
+  "backgroundColor": "#0d0f18",
+  "ios": { "contentInset": "never", "scrollEnabled": false }
+}
